@@ -1,0 +1,8 @@
+worker.js
+wrangler.jsonc
+functions
+package.json
+README.md
+.git
+.gitignore
+.wrangler
