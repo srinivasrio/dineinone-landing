@@ -331,7 +331,6 @@ button,input,select{font:inherit;color:inherit}
         <a href="#contact" style="color:#3C3A3E" style-hover="color:#C2412D">Contact</a>
       </nav>
       <div style="display:flex;gap:8px;align-items:center">
-        <a href="/signup" style="height:42px;padding:0 18px;display:inline-flex;align-items:center;border-radius:999px;font-size:14.5px;font-weight:600;color:#222125;border:1px solid #E5DFD7;transition:all .2s" style-hover="background:#F1ECE7;color:#222125;border-color:#D8D0C7">Sign Up</a>
         <a href="#contact" style="height:42px;padding:0 20px;margin-right:-14px;display:inline-flex;align-items:center;border-radius:999px;font-size:14.5px;font-weight:600;background:#222125;color:#fff;transition:background .2s" style-hover="background:#3D3A40;color:#fff">Book Free Demo</a>
       </div>
     </sc-if>
@@ -349,8 +348,7 @@ button,input,select{font:inherit;color:inherit}
       <a href="#panels" onClick="{{ closeMenu }}" tabIndex="{{ menuTab }}" style="padding:12px 0;border-bottom:1px solid #EEE8E2;opacity:{{ menuItemOp }};transform:translateY({{ menuItemY }});transition:opacity .35s ease 140ms,transform .45s cubic-bezier(.2,.8,.2,1) 140ms">Panels</a>
       <a href="#pricing" onClick="{{ closeMenu }}" tabIndex="{{ menuTab }}" style="padding:12px 0;border-bottom:1px solid #EEE8E2;opacity:{{ menuItemOp }};transform:translateY({{ menuItemY }});transition:opacity .35s ease 180ms,transform .45s cubic-bezier(.2,.8,.2,1) 180ms">Pricing</a>
       <a href="#faq" onClick="{{ closeMenu }}" tabIndex="{{ menuTab }}" style="padding:12px 0;border-bottom:1px solid #EEE8E2;opacity:{{ menuItemOp }};transform:translateY({{ menuItemY }});transition:opacity .35s ease 220ms,transform .45s cubic-bezier(.2,.8,.2,1) 220ms">FAQ</a>
-      <a href="#contact" onClick="{{ closeMenu }}" tabIndex="{{ menuTab }}" style="padding:12px 0;border-bottom:1px solid #EEE8E2;opacity:{{ menuItemOp }};transform:translateY({{ menuItemY }});transition:opacity .35s ease 260ms,transform .45s cubic-bezier(.2,.8,.2,1) 260ms">Contact</a>
-      <a href="/signup" onClick="{{ closeMenu }}" tabIndex="{{ menuTab }}" style="padding:12px 0;border-bottom:0;opacity:{{ menuItemOp }};transform:translateY({{ menuItemY }});transition:opacity .35s ease 300ms,transform .45s cubic-bezier(.2,.8,.2,1) 300ms">Sign Up</a>
+      <a href="#contact" onClick="{{ closeMenu }}" tabIndex="{{ menuTab }}" style="padding:12px 0;border-bottom:0;opacity:{{ menuItemOp }};transform:translateY({{ menuItemY }});transition:opacity .35s ease 260ms,transform .45s cubic-bezier(.2,.8,.2,1) 260ms">Contact</a>
     </nav>
       </div>
     </div>
@@ -2423,7 +2421,7 @@ class Component extends DCLogic {
         { h: 'Product', links: [['Features', '#features'], ['How It Works', '#how'], ['Pricing', '#pricing'], ['FAQ', '#faq']] },
         { h: 'Panels', links: [['Customer Self-Ordering', '#panels'], ['Waiter Captain App', '#panels'], ['Live Kitchen Display', '#panels'], ['Billing and POS', '#panels'], ['Admin and Branch Control', '#panels'], ['Owner Dashboard', '#panels']] },
         { h: 'Company', links: [['About', '#'], ['Contact Us', '/contact-us'], ['Book Free Demo', '#contact']] },
-        { h: 'Support', links: [['Help center', '/contact-us'], ['Sign Up', '/signup'], ['Privacy Policy', '/privacy-policy'], ['Terms & Conditions', '/terms'], ['Refund & Cancellation', '/refund-policy'], ['Shipping & Delivery', '/shipping-policy']] },
+        { h: 'Support', links: [['Help center', '/contact-us'], ['Privacy Policy', '/privacy-policy'], ['Terms & Conditions', '/terms'], ['Refund & Cancellation', '/refund-policy'], ['Shipping & Delivery', '/shipping-policy']] },
       ].map(c => ({ h: c.h, links: c.links.map(([t, href]) => ({ t, href })) })),
     };
   }
