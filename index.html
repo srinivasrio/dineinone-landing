@@ -1227,7 +1227,7 @@ button,input,select{font:inherit;color:inherit}
             <span style="position:relative">Delivery Captain App</span>
             <span aria-hidden="true" style="position:relative;width:7px;height:7px;border-radius:50%;background:#fff;animation:dioPulse 1.6s ease-out infinite"></span>
           </div>
-          <h2 aria-label="Launching soon" style="margin: 18px 0 0; font-family: Archivo,sans-serif; font-stretch: 125%; font-weight: 700; font-size: {{ lsFs }}; line-height: 1.05; letter-spacing: -0.035em; display: flex; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 1011px">
+          <h2 aria-label="Direct delivery" style="margin: 18px 0 0; font-family: Archivo,sans-serif; font-stretch: 125%; font-weight: 700; font-size: {{ lsFs }}; line-height: 1.05; letter-spacing: -0.035em; display: flex; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 1011px">
             <sc-for list="{{ lsWords }}" as="w" hint-placeholder-count="2"><span aria-hidden="true" style="display:inline-flex;white-space:nowrap;margin:0 .14em"><sc-for list="{{ w.letters }}" as="c" hint-placeholder-count="7"><span style="display: inline-block; background: linear-gradient(100deg,#222125 0%,#222125 35%,#FF6F61 48%,#FF8A4C 52%,#222125 65%,#222125 100%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: dioRise .7s cubic-bezier(.2,.8,.2,1) {{ c.d }} both, dioShine 4.5s ease-in-out 1.4s infinite; font-size: {{ lsFs }}">{{ c.ch }}</span></sc-for></span></sc-for>
           </h2>
           <div aria-hidden="true" style="width:min(420px,70%);height:3px;border-radius:3px;margin-top:22px;background:linear-gradient(90deg,transparent,#FF6F61,#FF8A4C,transparent);transform-origin:center;animation:dioGrowX .9s cubic-bezier(.2,.7,.2,1) 1s both"></div>
@@ -1791,8 +1791,8 @@ class Component extends DCLogic {
     const L = (t, k) => ({ t, k: k || 0 });
     const P = [
       { name: 'Standard', m: 999, desc: 'For single-location dine-in restaurants.', lead: 'Includes', feats: [L('QR ordering'), L('Waiter app'), L('Kitchen display'), L('Admin workstation'), L('GST billing'), L('Dine-in radius control'), L('Up to 10 staff accounts')] },
-      { name: 'Growth', m: 1499, popular: true, desc: 'For restaurants adding delivery and growth tools.', lead: 'Everything in Standard, plus', feats: [L('Customizable delivery'), L('Delivery app', 1), L('Inventory'), L('Offers and combos'), L('Staff and payroll'), L('Advanced analytics'), L('Delivery zone and radius control', 2), L('Order-type radius control'), L('Up to 25 staff accounts')] },
-      { name: 'Pro Multi-Outlet', m: 2999, desc: 'For restaurant groups with more than one outlet.', lead: 'Everything in Growth, plus', feats: [L('2 outlets'), L('Delivery zone and radius control', 2), L('Order-type radius control'), L('Multi-outlet owner portal'), L('Cross-outlet analytics'), L('Unlimited staff logins'), L('Dedicated account manager')] },
+      { name: 'Growth', m: 1499, popular: true, desc: 'For restaurants adding delivery and growth tools.', lead: 'Everything in Standard, plus', feats: [L('Customizable delivery'), L('Delivery app'), L('Inventory'), L('Offers and combos'), L('Staff and payroll'), L('Advanced analytics'), L('Delivery zone and radius control'), L('Order-type radius control'), L('Up to 25 staff accounts')] },
+      { name: 'Pro Multi-Outlet', m: 2999, desc: 'For restaurant groups with more than one outlet.', lead: 'Everything in Growth, plus', feats: [L('2 outlets'), L('Delivery zone and radius control'), L('Order-type radius control'), L('Multi-outlet owner portal'), L('Cross-outlet analytics'), L('Unlimited staff logins'), L('Dedicated account manager')] },
     ];
     const inr = n => '₹' + n.toLocaleString('en-IN');
     const plans = P.map((p, i) => {
@@ -1811,8 +1811,8 @@ class Component extends DCLogic {
 
     const FAQ = [
       ['Do customers need to download an app to order?', 'No. They scan the table QR code and the menu opens in their browser.'],
-      ['Can I run delivery without paying aggregator commissions?', 'Yes. Our delivery feature is launching soon, so please ask us for the timeline.'],
-      ['Can I choose which areas my restaurant delivers to?', 'Yes. Set a delivery radius in kilometers or meters around your restaurant, choose the localities you serve, and assign orders to available delivery partners. Delivery is launching soon.'],
+      ['Can I run delivery without paying aggregator commissions?', 'Yes. Direct delivery ordering, delivery zones, and rider assignment are built in without third-party aggregator commissions.'],
+      ['Can I choose which areas my restaurant delivers to?', 'Yes. Set a delivery radius in kilometers or meters around your restaurant, choose the localities you serve, and assign orders to available delivery partners.'],
       ['Can takeaway and dine-in have different distance limits?', 'Yes. Each order type has its own radius setting, so you can set a separate limit for delivery, takeaway, and dine-in orders.'],
       ['How does GST billing work?', 'CGST and SGST are calculated automatically, and bills can be printed on 58mm or 80mm thermal printers.'],
       ['What hardware do we need?', 'None. It runs on any phone, tablet, laptop, or PC.'],
@@ -1837,7 +1837,7 @@ class Component extends DCLogic {
         F('local_offer', 'Combos and Offers', 'Build combo meals and promotions with automatic pricing.', 1),
         F('badge', 'Staff and Payroll', 'Staff roles, attendance, and monthly payroll summaries.', 1)] },
       { name: 'Delivery and reach', sub: 'Decide where and how far each order type can come from.', items: [
-        F('share_location', 'Delivery Zones and Rider Assignment', 'Set a delivery radius, choose the areas you serve, and assign each order to an available delivery partner in one tap.', 2),
+        F('share_location', 'Delivery Zones and Rider Assignment', 'Set a delivery radius, choose the areas you serve, and assign each order to an available delivery partner in one tap.'),
         F('radar', 'Order-Type Radius Control', 'Set separate distance limits in km or m for takeaway and dine-in orders.')] },
     ];
 
@@ -1858,7 +1858,7 @@ class Component extends DCLogic {
       ['Customer', 'person', 25, 'Scans the table QR code, orders, tracks the order, and asks for service from their own phone.'],
       ['Waiter', 'room_service', 70, "Sees every table's status, takes orders fast, and merges or moves tables."],
       ['Kitchen', 'soup_kitchen', 145, 'Gets every order on a screen with prep timers and sound alerts. No paper slips.'],
-      ['Delivery partner', 'two_wheeler', 200, 'Gets assigned deliveries on their phone with the address and distance. Launching soon.'],
+      ['Delivery partner', 'two_wheeler', 200, 'Gets assigned deliveries on their phone with the address and distance.'],
       ['Admin', 'admin_panel_settings', 240, 'Controls the menu, tables, staff, delivery areas, and every order.'],
       ['Owner', 'monitoring', 305, 'Sees live sales and performance for the whole business, from anywhere.'],
     ];
@@ -2019,7 +2019,7 @@ class Component extends DCLogic {
         { t: 'Service requests', c: 'Water, call waiter, bill, cutlery, extra plate or glass. Create your own services too, all free for guests.', S: A(5, { title: 'Service requests', sub: 'Live from tables', add: { label: 'Create service', pressed: mf.addPressed }, sform: sfForm, toast: mf.added ? 'New service "Extra napkins" is live on customer phones' : 'Table 3 asked for water', tileCols: 3, tiles: [['Water', '3 requests · T3, T6, T8', 'New', 'c', !mf.added], ['Call waiter', '1 request · T1', 'Ravi going', 'a'], ['Request bill', '2 requests · T7, T9', 'New', 'c'], ['Cutlery', 'Free · 4 today', 'Done', 'g'], ['Extra plate', 'Free · 6 today', 'Done', 'g'], ['Extra glass', 'Free · 3 today', 'Done', 'g'], ...(mf.added ? [['Extra napkins', 'Free · just created', 'New', 'o', true]] : [])] }) },
         { t: 'Staff and payroll', c: 'Roles, attendance, and monthly payroll summaries.', S: A(6, { title: 'Staff and payroll', sub: 'October', badge: ['Coming soon', 'o'], chips: [['Employees', '12'], ['Attendance'], ['Payroll'], ['Reports'], ['Staff PIN'], ['Approvals', '2']], chipI: 0, rows: [['Ravi', 'Captain · 26 of 27 days', '₹18,000', 'Present', 'g'], ['Anil', 'Waiter · 25 of 27 days', '₹14,500', 'Present', 'g'], ['Sana', 'Cashier · 27 of 27 days', '₹15,000', 'Present', 'g'], ['Prakash', 'Head chef · 24 of 27 days', '₹26,000', 'On leave', 'a']] }) },
         { t: 'Automatic inventory', c: 'Stock goes down with every order, with low-stock alerts.', S: A(7, { title: 'Inventory', sub: 'Updates with every order', badge: ['Coming soon', 'o'], toast: 'Paneer is running low', rows: [['Basmati rice', 'Used in 42 orders today', '12 kg', 'OK', 'g'], ['Paneer', 'Used in 31 orders today', '1.5 kg', 'Low stock', 'c', true], ['Chicken', 'Used in 38 orders today', '8 kg', 'OK', 'g'], ['Butter', 'Used in 54 orders today', '0.8 kg', 'Low stock', 'c']] }) },
-        { t: 'Delivery zones and fees', c: 'Pick a location, set its delivery fee, and add it to the list.', hold: 12000, S: A(8, { title: 'Delivery', sub: 'Radius 3.5 km · fee by location', badge: ['Launching soon', 'o'], zd: true }) },
+        { t: 'Delivery zones and fees', c: 'Pick a location, set its delivery fee, and add it to the list.', hold: 12000, S: A(8, { title: 'Delivery', sub: 'Radius 3.5 km · fee by location', zd: true }) },
         { t: 'Analytics', c: 'Live sales, orders, best sellers, and peak hours, updating as orders come in.', hold: 9000, S: A(9, { title: 'Analytics', sub: 'Today · updating live', badge: ['Live', 'g'], an: true }) },
         { t: 'Coupons and offers', c: 'Create coupons and offers that show on the customer homepage.', S: A(10, { title: 'Coupons and offers', sub: (mf.added && mf.kind === 'cpn' ? 7 : 6) + ' coupons', add: { label: 'Add coupon', pressed: mf.addPressed }, cpForm, cp: cpCards }) },
       ] },
@@ -2080,7 +2080,7 @@ class Component extends DCLogic {
           hxLine: lp, hxArea: lp + ' L200 88 L0 88 Z', hxDotY: ((88 - LV[11]) / 90 * 100).toFixed(1) + '%',
           hxBars: [18, 34, 62, 48, 22, 16, 28, 52, 76, 70 + (L % 5) * 5].map((v, n) => ({ h: Math.min(v, 100) + '%', l: ['11', '12', '1', '2', '3', '4', '5', '6', '7', '8'][n], bg: n === 9 ? 'linear-gradient(180deg,#FF8A4C,#FF6F61)' : n === 8 ? '#F6B39F' : '#E8E1DA', anim: hx === 3 ? 'dioGrowY .6s cubic-bezier(.2,.7,.2,1) ' + (0.3 + n * 0.045).toFixed(2) + 's both' : 'none' })),
         };
-      })(), heroTabLeft: mob ? '40px' : '0', lsWords: ['Launching', 'soon'].map((wd, wi) => ({ letters: wd.split('').map((ch, n) => ({ ch, d: ((n + wi * 10) * 0.045).toFixed(3) + 's' })) })), wfLeftW: '100%', wfLeftH: 'auto', wfGapM: mob ? '12px' : '24px', prMob: mob, prDisp: mob ? 'flex' : 'grid', prGap: mob ? '12px' : '18px', prMargin: mob ? '30px -20px 0' : 'clamp(36px,5vw,56px) 0 0', prPadX: mob ? '14px 20px 12px' : '0', prOver: mob ? 'auto' : 'visible', prFlex: mob ? '0 0 70%' : 'initial', prTgH: mob ? '36px' : '44px', prTgPad: mob ? '0 14px' : '0 20px', prTgFs: mob ? '13px' : '15px', prTgBadge: mob ? '10.5px' : '12px',
+      })(), heroTabLeft: mob ? '40px' : '0', lsWords: ['Direct', 'delivery'].map((wd, wi) => ({ letters: wd.split('').map((ch, n) => ({ ch, d: ((n + wi * 10) * 0.045).toFixed(3) + 's' })) })), wfLeftW: '100%', wfLeftH: 'auto', wfGapM: mob ? '12px' : '24px', prMob: mob, prDisp: mob ? 'flex' : 'grid', prGap: mob ? '12px' : '18px', prMargin: mob ? '30px -20px 0' : 'clamp(36px,5vw,56px) 0 0', prPadX: mob ? '14px 20px 12px' : '0', prOver: mob ? 'auto' : 'visible', prFlex: mob ? '0 0 70%' : 'initial', prTgH: mob ? '36px' : '44px', prTgPad: mob ? '0 14px' : '0 20px', prTgFs: mob ? '13px' : '15px', prTgBadge: mob ? '10.5px' : '12px',
       prRad: mob ? '18px' : '26px', prPad: mob ? '16px 14px' : '30px 28px', prPopTop: mob ? '-11px' : '-13px', prPopLeft: mob ? '18px' : '28px', prPopPad: mob ? '4px 10px' : '5px 12px', prPopFs: mob ? '11px' : '12px',
       prName: mob ? '15.5px' : '21px', prNameM: '0', prDesc: mob ? '11.5px' : '14.5px', prDescH: mob ? '32px' : '44px', prPriceM: mob ? '10px' : '22px', prPrice: mob ? '26px' : '44px', prSmall: mob ? '12px' : '15px', prBilled: mob ? '11px' : '13.5px',
       prBtnM: mob ? '10px' : '22px', prBtnH: mob ? '34px' : '50px', prBtnFs: mob ? '12.5px' : '15px', prLeadM: mob ? '12px 0 6px' : '26px 0 12px', prFtGap: mob ? '5px' : '10px', prFt: mob ? '12px' : '15px', prChk: mob ? '14px' : '18px', prTag: mob ? '9.5px' : '11.5px', prNote: mob ? '13px' : '15px', prNoteM: mob ? '14px 0 0' : '28px 0 0', wfBtn: mob ? '32px' : '34px', wfBtnIc: mob ? '16px' : '17px',
