@@ -28,6 +28,17 @@ export default {
       }
       return new Response("Method Not Allowed", { status: 405 });
     }
+    if (
+      url.pathname === "/customer" ||
+      url.pathname.startsWith("/customer/") ||
+      /^\/[^/]+\/customer(\/|$)/.test(url.pathname) ||
+      url.pathname.startsWith("/invoice/")
+    ) {
+      return Response.redirect(
+        `https://customer.dineinone.com${url.pathname}${url.search}`,
+        302
+      );
+    }
     return env.ASSETS.fetch(request);
   },
 };
