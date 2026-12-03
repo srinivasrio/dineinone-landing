@@ -85,8 +85,10 @@ if (location.protocol === 'http:' && location.hostname !== 'localhost' && locati
       },
       "address": {
         "@type": "PostalAddress",
+        "streetAddress": "Door No. 9-168/14-52, Block 7, Arundatiwada, Madaraju Guduru, Kakupalle-II",
         "addressLocality": "Nellore",
         "addressRegion": "Andhra Pradesh",
+        "postalCode": "524346",
         "addressCountry": "IN"
       },
       "sameAs": [
@@ -2458,7 +2460,7 @@ class Component extends DCLogic {
       footerCols: [
         { h: 'Product', links: [['Features', '#features'], ['How It Works', '#how'], ['Pricing', '#pricing'], ['FAQ', '#faq']] },
         { h: 'Panels', links: [['Customer Self-Ordering', '#panels'], ['Waiter Captain App', '#panels'], ['Live Kitchen Display', '#panels'], ['Billing and POS', '#panels'], ['Admin and Branch Control', '#panels'], ['Owner Dashboard', '#panels']] },
-        { h: 'Company', links: [['About', '#'], ['Contact Us', '/contact-us'], ['Book Free Demo', '#contact']] },
+        { h: 'Company', links: [['About Us', '/about'], ['Contact Us', '/contact-us'], ['Book Free Demo', '#contact']] },
         { h: 'Support', links: [['Help center', '/contact-us'], ['Privacy Policy', '/privacy-policy'], ['Terms & Conditions', '/terms'], ['Refund & Cancellation', '/refund-policy'], ['Shipping & Delivery', '/shipping-policy']] },
       ].map(c => ({ h: c.h, links: c.links.map(([t, href]) => ({ t, href })) })),
     };
